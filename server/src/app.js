@@ -121,12 +121,35 @@ app.get("/api/health", async (req, res) => {
   res.json(status);
 });
 
+const path = require("path");
+const fs = require("fs");
+const distPath = path.join(__dirname, "..", "..", "dist");
+
+console.log("[DEBUG app.js] distPath resolves to:", distPath);
+console.log("[DEBUG app.js] distPath directory exists:", fs.existsSync(distPath));
+if (fs.existsSync(distPath)) {
+  console.log("[DEBUG app.js] distPath files:", fs.readdirSync(distPath));
+} else {
+  console.log("[DEBUG app.js] Parent directory contents:", fs.readdirSync(path.join(__dirname, "..", "..")));
+}
+
+// Serve client static files
+app.use(express.static(distPath));
+
 // ── API Routes ──────────────────────────────────────────────────
 app.use("/api/auth",    authRoutes);
 app.use("/api/user",    userRoutes);
 app.use("/api/admin",   adminRoutes);
 app.use("/api/student", studentRoutes);
 app.use("/api/hr",      hrRoutes);
+
+// ── Client-side SPA routing fallback ─────────────────────────────
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    return next();
+  }
+  res.sendFile(path.join(distPath, "index.html"));
+});
 
 // ── 404 handler — unknown routes ────────────────────────────────
 app.use((req, res, next) => {
