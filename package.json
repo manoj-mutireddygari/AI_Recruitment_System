@@ -1,0 +1,43 @@
+{
+  "name": "elevate-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@vitejs/plugin-react": "latest",
+    "axios": "^1.18.1",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "express-validator": "^7.0.1",
+    "firebase": "^12.16.0",
+    "firebase-admin": "^11.11.1",
+    "gsap": "latest",
+    "helmet": "^7.1.0",
+    "lucide-react": "latest",
+    "morgan": "^1.10.0",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^9.0.3",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-hook-form": "^7.81.0",
+    "react-router-dom": "^7.18.1",
+    "vite": "latest",
+    "winston": "^3.12.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  }
+}
